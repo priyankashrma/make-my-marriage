@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f5ec;
+  --foreground: #17372b;
+  --forest: #17372b;
+  --sage: #5f765e;
+  --ivory: #f8f5ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+}
