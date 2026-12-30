@@ -1,24 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8f5ec;
-  --foreground: #17372b;
-  --forest: #17372b;
-  --sage: #5f765e;
-  --ivory: #f8f5ec;
-}
-
-* {
-  box-sizing: border-box;
+@theme inline {
+  --font-sans: var(--font-manrope), "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --color-ivory: #fbf9f4;
+  --color-linen: #f4f2ec;
+  --color-forest: #26352f;
+  --color-muted: #59615b;
+  --color-line: #d7dbd3;
+  --color-sage: #d2e3d5;
+  --color-clay: #b38a74;
+  --color-clay-dark: #87634e;
+  --color-peach: #f2e4d8;
 }
 
 html {
-  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
 }
-
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 5px;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-band {
+    @apply border-line bg-linen/70 border-y py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply text-clay-dark text-[10px] leading-relaxed font-semibold tracking-[0.14em] uppercase;
+  }
+  .section-title {
+    @apply font-display text-forest mt-3 text-[34px] leading-[1.15] tracking-[-0.025em] sm:text-[42px];
+  }
+  .section-copy {
+    @apply text-muted mt-5 max-w-xl text-sm leading-7 sm:text-[15px];
+  }
+  .preview-card {
+    @apply border-line rounded-xl border bg-white;
+  }
+  .button-primary {
+    @apply border-forest bg-forest inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#11201a] hover:bg-[#11201a];
+  }
+  .button-secondary {
+    @apply border-line text-forest hover:border-forest hover:bg-linen inline-flex min-h-12 items-center justify-center rounded-lg border bg-white px-6 py-3 text-sm font-semibold transition-colors;
+  }
+  .nav-link {
+    @apply text-muted hover:text-forest py-2 text-[13px] transition-colors hover:underline hover:underline-offset-4;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-5 focus:py-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
