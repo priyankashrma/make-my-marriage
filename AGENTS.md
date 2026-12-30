@@ -122,6 +122,7 @@ Add unit tests for pure services and Zod logic, integration tests for MongoDB an
 - Preserve existing work
 - Do not edit source-of-truth documents casually
 - Update Zod, API route, Mongoose model, tests and documentation together
+- Update `docs/PROJECT_STATUS.md` in the same change whenever a feature or meaningful project capability is built. Record what works, any sample or unfinished behavior, and relevant validation; add the commit reference when available. Do not mark mock previews or planned work as delivered.
 - Ask for approval before adding a collection or a major product surface
 - Do not create empty placeholder modules or dummy business endpoints
 
